@@ -1,34 +1,33 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import CallButton from "@/components/site/CallButton";
+import { PHONE, PHONE_HREF } from "@/lib/objects";
 
-const LOGO = "/images/logo.svg";
+const NAV = [
+  ["Объекты (2)", "catalog"],
+  ["Сравнение", "compare"],
+  ["Сделка и документы", "deal"],
+  ["Вопросы", "faq"],
+];
 
 export default function Header() {
-  const isHome = useLocation().pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const transparent = isHome && !scrolled;
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${transparent ? "bg-transparent border-b border-transparent" : "bg-[#4B5563] border-b border-white/10"}`}
-    >
-      <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center">
-          <img src={LOGO} alt="Уральские склады" className="h-[22px] md:h-[31.5px] w-auto" />
+    <header className="fixed inset-x-0 top-0 z-40 bg-card/95 backdrop-blur border-b border-border">
+      <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-6">
+        <Link to="/" className="flex items-center gap-3 shrink-0">
+          <img src="/images/logo.svg" alt="AntSklad" className="h-[22px] md:h-[26px] w-auto" />
+          <span className="hidden 2xl:block text-[11px] leading-tight text-muted-foreground border-l border-border pl-3">Коммерческие здания<br />Екатеринбург</span>
         </Link>
-        <nav className={`hidden md:flex gap-8 font-mono text-[17.6px] font-bold uppercase ${transparent ? "text-[#2F3640]" : "text-[#E5E7EB]"}`}>
-          <a href="/#catalog" className={transparent ? "hover:text-black" : "hover:text-white"}>Объекты</a>
+        <nav className="hidden lg:flex gap-5 whitespace-nowrap text-sm font-medium text-muted-foreground">
+          {NAV.map(([label, id]) => <a key={id} href={`/#${id}`} className="hover:text-foreground transition-colors">{label}</a>)}
         </nav>
-        <CallButton className="px-3 h-9 text-xs md:px-5 md:h-11 md:text-sm" iconClass="w-3.5 h-3.5 md:w-4 md:h-4" />
+        <div className="flex items-center gap-5">
+          <a href={PHONE_HREF} className="hidden md:block text-right leading-tight">
+            <span className="num block text-sm font-bold">{PHONE}</span>
+            <span className="block text-[11px] text-muted-foreground">Прямой номер собственника</span>
+          </a>
+          <CallButton label="Связаться с собственником" className="hidden sm:inline-flex h-10 px-4 text-sm" />
+          <CallButton label="Позвонить" className="sm:hidden h-9 px-3 text-xs" iconClass="w-3.5 h-3.5" />
+        </div>
       </div>
     </header>
   );

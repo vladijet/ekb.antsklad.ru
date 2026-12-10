@@ -1,0 +1,42 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { OBJECTS } from "@/lib/objects";
+import SitePlan from "@/components/site/home/SitePlan";
+import StatusBadge from "@/components/site/StatusBadge";
+
+export default function HeroLots() {
+  const [active, setActive] = useState(0);
+  const o = OBJECTS[active];
+  return (
+    <div className="rounded-lg border border-white/10 bg-white/[0.03] backdrop-blur-sm">
+      <div className="grid grid-cols-2 border-b border-white/10" role="tablist">
+        {OBJECTS.map((x, i) => (
+          <button key={x.slug} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
+            className={`num text-xs md:text-sm py-3.5 px-3 text-left transition-colors border-b-2 -mb-px ${i === active ? "border-primary text-white" : "border-transparent text-white/50 hover:text-white/80"}`}>
+            {x.lot} · {x.street}
+          </button>
+        ))}
+      </div>
+      <div className="p-5 md:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <StatusBadge o={o} />
+          <span className="num text-sm text-white/70">{o.area} · {o.land}</span>
+        </div>
+        <div className="mt-5 rounded border border-white/10 bg-ink/60 p-3">
+          <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-white/50">{o.planCaption}. Схема условная.</p>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="num text-2xl font-bold text-highlight">{o.price}</div>
+            <div className="num text-xs text-white/50 mt-1">без НДС · {o.pricePerM}</div>
+          </div>
+          <Link to={`/objects/${o.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-highlight transition-colors">
+            Карточка объекта <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
