@@ -14,7 +14,7 @@ export default function HeroLots() {
         {OBJECTS.map((x, i) => (
           <button key={x.slug} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
             className={`num text-xs md:text-sm py-3.5 px-3 text-left transition-colors border-b-2 -mb-px ${i === active ? "border-primary text-white" : "border-transparent text-white/50 hover:text-white/80"}`}>
-            {x.lot} · {x.street}
+            {x.street}
           </button>
         ))}
       </div>
@@ -23,7 +23,7 @@ export default function HeroLots() {
           <StatusBadge o={o} />
           <span className="num text-sm text-white/70">{o.area} · {o.land}</span>
         </div>
-        <div className="mt-5 rounded border border-white/10 bg-ink/60 p-3">
+        <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
           <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />
         </div>
         <p className="mt-3 text-xs leading-relaxed text-white/50">{o.planCaption}. Схема условная.</p>

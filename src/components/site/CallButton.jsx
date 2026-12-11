@@ -13,14 +13,14 @@ export default function CallButton({ className = "", iconClass = "w-4 h-4", labe
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 ${VARIANTS[variant]} ${className}`}>
+      <button type="button" onClick={() => setOpen(true)} className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-200 ${VARIANTS[variant]} ${className}`}>
         {icon && <Phone className={iconClass} />} {label}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="bg-card border-border rounded-lg text-center">
           <DialogTitle className="font-heading text-lg">Прямой номер собственника</DialogTitle>
           <p className="mt-2 num text-2xl md:text-3xl font-bold">{PHONE}</p>
-          <a href={PHONE_HREF} className="mt-4 flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground font-semibold transition-colors hover:bg-highlight">
+          <a href={PHONE_HREF} className="mt-4 flex items-center justify-center gap-2 h-12 rounded-xl bg-primary text-primary-foreground font-semibold transition-colors hover:bg-highlight">
             <Phone className="w-5 h-5" /> Позвонить
           </a>
         </DialogContent>

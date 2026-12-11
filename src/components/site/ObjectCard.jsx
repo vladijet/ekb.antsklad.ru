@@ -10,7 +10,6 @@ export default function ObjectCard({ o }) {
       <Link to={`/objects/${o.slug}`} className="group relative block aspect-[16/10] overflow-hidden bg-muted">
         <img src={o.cardCover} alt={o.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-          <span className="num rounded bg-ink/90 text-white px-2.5 py-1 text-xs">{o.lot}</span>
           <StatusBadge o={o} solid />
         </div>
         {o.renderIndexes.includes(0) && <span className="absolute bottom-3 left-3 rounded bg-ink/80 text-white px-2.5 py-1 text-xs">Визуализация проекта</span>}
@@ -32,10 +31,10 @@ export default function ObjectCard({ o }) {
         <div className="mt-auto pt-6">
           <div className="num text-2xl font-bold">{o.price} <span className="text-sm font-normal text-muted-foreground">без НДС ({o.pricePerM})</span></div>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
-            <Link to={`/objects/${o.slug}`} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-ink text-ink-foreground text-sm font-semibold transition-colors hover:bg-primary">
+            <Link to={`/objects/${o.slug}`} className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-ink text-ink-foreground text-xs sm:text-[13px] whitespace-nowrap font-semibold transition-colors hover:bg-primary">
               {o.cardCta} <ArrowRight className="w-4 h-4" />
             </Link>
-            <CallButton label="Обсудить с собственником" variant="outline" className="h-11 px-5 text-sm" icon={false} />
+            <CallButton label="Обсудить с собственником" variant="outline" className="h-11 px-4 text-xs sm:text-[13px] whitespace-nowrap" icon={false} />
           </div>
         </div>
       </div>

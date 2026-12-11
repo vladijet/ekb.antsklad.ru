@@ -12,7 +12,7 @@ export default function ObjectGallery({ o }) {
       <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
         {o.gallery.map((g, i) => (
           <button key={g} onClick={() => setImg(i)} aria-label={`Фото ${i + 1}`}
-            className={`shrink-0 w-24 aspect-[16/10] rounded overflow-hidden border-2 transition-opacity ${i === img ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}>
+            className={`shrink-0 w-24 aspect-[16/10] rounded-xl overflow-hidden border-2 transition-opacity ${i === img ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}>
             <img src={g} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </button>
         ))}
