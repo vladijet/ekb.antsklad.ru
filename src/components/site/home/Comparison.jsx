@@ -26,7 +26,7 @@ export default function Comparison() {
                 <th className="text-left font-medium text-muted-foreground p-4 w-1/3">Параметр</th>
                 {OBJECTS.map((o) => (
                   <th key={o.slug} className="text-left p-4 align-top">
-                    <Link to={`/objects/${o.slug}`} className="font-heading text-base font-bold hover:text-primary">{o.lot} · {o.street}</Link>
+                    <Link to={`/objects/${o.slug}`} className="font-heading text-base font-bold hover:text-primary">{o.street}</Link>
                     <div className="mt-2"><StatusBadge o={o} /></div>
                   </th>
                 ))}

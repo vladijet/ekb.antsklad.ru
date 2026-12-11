@@ -9,7 +9,7 @@ export default function HeroLots() {
   const [active, setActive] = useState(0);
   const o = OBJECTS[active];
   return (
-    <div className="rounded-lg border border-white/10 bg-white/[0.03] backdrop-blur-sm">
+    <div className="rounded-2xl bg-white/[0.04] backdrop-blur-sm">
       <div className="grid grid-cols-2 border-b border-white/10" role="tablist">
         {OBJECTS.map((x, i) => (
           <button key={x.slug} role="tab" aria-selected={i === active} onClick={() => setActive(i)}

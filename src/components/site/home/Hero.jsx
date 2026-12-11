@@ -13,7 +13,7 @@ export default function Hero() {
     <section className="bg-blueprint text-ink-foreground pt-28 pb-16 md:pt-36 md:pb-24">
       <div className="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
         <div className="lg:col-span-7">
-          <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-white/15 px-3 py-1.5 text-xs text-white/70">
+          <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-white/[0.06] px-3 py-1.5 text-xs text-white/70">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Екатеринбург · Верх-Исетский район (ВИЗ) · Без комиссии брокеров
           </div>
           <h1 className="mt-6 text-[34px] leading-[1.08] md:text-[56px] md:leading-[1.04] font-extrabold">

@@ -18,9 +18,9 @@ export default function ObjectCard({ o }) {
       <div className="flex flex-col flex-1 p-6 md:p-7">
         <div className="text-sm text-muted-foreground">{o.district}</div>
         <h3 className="mt-1.5 text-xl md:text-2xl font-bold">{o.cardName}</h3>
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 auto-rows-fr gap-2">
           {specs.map(([k, v]) => (
-            <div key={k} className="rounded border border-border bg-background/60 p-3">
+            <div key={k} className="rounded-2xl bg-background p-4">
               <div className="text-[11px] leading-tight text-muted-foreground">{k}</div>
               <div className="num mt-1.5 text-sm font-bold">{v}</div>
             </div>
@@ -32,7 +32,7 @@ export default function ObjectCard({ o }) {
         <div className="mt-auto pt-6">
           <div className="num text-2xl font-bold">{o.price} <span className="text-sm font-normal text-muted-foreground">без НДС ({o.pricePerM})</span></div>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
-            <Link to={`/objects/${o.slug}`} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md bg-ink text-ink-foreground text-sm font-semibold transition-colors hover:bg-primary">
+            <Link to={`/objects/${o.slug}`} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-ink text-ink-foreground text-sm font-semibold transition-colors hover:bg-primary">
               {o.cardCta} <ArrowRight className="w-4 h-4" />
             </Link>
             <CallButton label="Обсудить с собственником" variant="outline" className="h-11 px-5 text-sm" icon={false} />

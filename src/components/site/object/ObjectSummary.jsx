@@ -22,7 +22,7 @@ export default function ObjectSummary({ o }) {
         <CallButton label={o.primaryCta} className="h-12 px-5" icon={false} />
         {o.ready
           ? <CallButton label={o.secondaryCta} variant="outline" className="h-12 px-5" icon={false} />
-          : <a href="#progress" className="inline-flex items-center justify-center h-12 px-5 rounded-md border border-ink/20 font-semibold hover:border-ink transition-colors">{o.secondaryCta}</a>}
+          : <a href="#progress" className="inline-flex items-center justify-center h-12 px-5 rounded-full border border-ink/20 font-semibold hover:border-ink transition-colors">{o.secondaryCta}</a>}
       </div>
     </div>
   );
