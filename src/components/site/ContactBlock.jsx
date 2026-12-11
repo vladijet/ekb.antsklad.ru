@@ -12,7 +12,7 @@ export default function ContactBlock() {
             Позвоните собственнику — он ответит на вопросы по объекту, документам и условиям сделки и договорится о просмотре в удобное время.
           </p>
         </div>
-        <div className="lg:col-span-5 rounded-lg border border-white/10 bg-white/[0.03] p-7">
+        <div className="lg:col-span-5 rounded-lg bg-white/[0.05] p-7">
           <div className="text-xs text-white/50">Прямой номер собственника</div>
           <a href={PHONE_HREF} className="num mt-2 block text-2xl md:text-3xl font-bold hover:text-highlight">{PHONE}</a>
           <CallButton label="Позвонить собственнику" className="mt-6 w-full h-12 px-5" />

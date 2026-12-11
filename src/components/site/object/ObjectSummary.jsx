@@ -14,7 +14,7 @@ export default function ObjectSummary({ o }) {
       </div>
       <h1 className="mt-6 text-3xl md:text-[42px] md:leading-[1.1] font-extrabold">{o.title}</h1>
       <p className="mt-5 text-base leading-relaxed text-muted-foreground">{o.description}</p>
-      <div className="mt-7 rounded-lg border border-border bg-card p-5">
+      <div className="mt-7 rounded-lg bg-card p-5">
         <div className="num text-3xl font-bold text-primary">{o.price}</div>
         <div className="num mt-1 text-xs text-muted-foreground">без НДС · ориентировочно {o.pricePerM.replace("~", "")}</div>
       </div>

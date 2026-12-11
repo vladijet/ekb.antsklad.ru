@@ -7,7 +7,7 @@ export default function OwnerCard() {
     <div>
       <div className="num text-xs font-medium tracking-widest text-primary">07 / СОБСТВЕННИК</div>
       <h2 className="mt-4 text-3xl md:text-[40px] md:leading-[1.1] font-extrabold">Кто отвечает за объект и сделку</h2>
-      <div className="mt-10 rounded-lg border border-border bg-card p-7">
+      <div className="mt-10 rounded-lg bg-card p-7">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center"><UserRound className="w-7 h-7 text-muted-foreground" strokeWidth={1.5} /></div>
           <div>
@@ -17,7 +17,7 @@ export default function OwnerCard() {
         </div>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">Вы можете напрямую обсудить характеристики здания, документы и условия приобретения.</p>
         <a href={PHONE_HREF} className="num mt-6 block text-xl font-bold hover:text-primary">{PHONE}</a>
-        <CallButton label="Написать или позвонить собственнику" className="mt-6 w-full h-12 px-5" />
+        <CallButton label="Написать собственнику" className="mt-6 w-full h-12 px-5" />
       </div>
     </div>
   );

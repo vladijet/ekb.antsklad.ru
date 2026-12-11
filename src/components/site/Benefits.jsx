@@ -13,7 +13,7 @@ export default function Benefits() {
   return (
     <section className="max-w-7xl mx-auto px-5 md:px-10 py-20 md:py-28">
       <SectionHead eyebrow="04 / БАЗОВЫЕ УСЛОВИЯ" title="Здание и участок — с основными условиями для работы" />
-      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-lg overflow-hidden">
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-lg overflow-hidden">
         {ITEMS.map(([tag, title, text]) => (
           <div key={tag} className="bg-card p-7">
             <div className="num text-xs tracking-wider text-primary">{tag}</div>

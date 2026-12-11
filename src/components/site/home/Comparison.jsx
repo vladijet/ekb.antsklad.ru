@@ -19,7 +19,7 @@ export default function Comparison() {
     <section id="compare" className="scroll-mt-16 bg-card border-y border-border">
       <div className="max-w-7xl mx-auto px-5 md:px-10 py-20 md:py-28">
         <SectionHead eyebrow="02 / СРАВНЕНИЕ ПАРАМЕТРОВ" title="Какой из двух объектов подходит под вашу задачу" />
-        <div className="mt-12 overflow-x-auto rounded-lg border border-border">
+        <div className="mt-12 overflow-x-auto rounded-lg">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
               <tr className="bg-background">

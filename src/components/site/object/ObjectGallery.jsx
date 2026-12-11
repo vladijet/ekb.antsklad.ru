@@ -4,7 +4,7 @@ export default function ObjectGallery({ o }) {
   const [img, setImg] = useState(0);
   return (
     <div>
-      <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-border bg-muted">
+      <div className="relative aspect-[16/10] rounded-lg overflow-hidden bg-muted">
         <img src={o.gallery[img]} alt={o.title} loading="eager" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
         {o.renderIndexes.includes(img) && <span className="absolute bottom-3 left-3 rounded bg-ink/80 text-white px-2.5 py-1 text-xs">Визуализация проекта</span>}
         <span className="num absolute top-3 right-3 rounded bg-ink/70 text-white px-2 py-1 text-xs">{img + 1} / {o.gallery.length}</span>

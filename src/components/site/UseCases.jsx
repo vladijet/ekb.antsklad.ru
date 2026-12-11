@@ -19,7 +19,7 @@ export default function UseCases() {
         />
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ITEMS.map(([Icon, title, text]) => (
-            <div key={title} className="rounded-lg border border-border bg-background p-6">
+            <div key={title} className="rounded-lg bg-background p-6">
               <Icon className="w-6 h-6 text-primary" strokeWidth={1.5} />
               <h3 className="mt-5 text-lg font-bold">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>

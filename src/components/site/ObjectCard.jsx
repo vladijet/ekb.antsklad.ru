@@ -6,7 +6,7 @@ import CallButton from "@/components/site/CallButton";
 export default function ObjectCard({ o }) {
   const specs = o.cardSpecs.filter(([, v]) => v);
   return (
-    <article className="flex flex-col rounded-lg border border-border bg-card overflow-hidden">
+    <article className="flex flex-col rounded-lg bg-card overflow-hidden">
       <Link to={`/objects/${o.slug}`} className="group relative block aspect-[16/10] overflow-hidden bg-muted">
         <img src={o.cardCover} alt={o.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
