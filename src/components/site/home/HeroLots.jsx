@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { OBJECTS } from "@/lib/objects";
 import SitePlan from "@/components/site/home/SitePlan";
 import ToledovaPlan from "@/components/site/home/ToledovaPlan";
+import PilotnayaPlan from "@/components/site/home/PilotnayaPlan";
 import StatusBadge from "@/components/site/StatusBadge";
 
 export default function HeroLots() {
@@ -27,6 +28,8 @@ export default function HeroLots() {
         <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
           {o.slug === "toledova"
             ? <ToledovaPlan label={o.planCaption} />
+            : o.slug === "pilotnaya-11"
+            ? <PilotnayaPlan label={o.planCaption} area={o.area} />
             : <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-white/50">{o.planCaption}. Схема условная.</p>
