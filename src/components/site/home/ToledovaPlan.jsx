@@ -1,11 +1,4 @@
 // Точная упрощённая трассировка плана участка на Толедова (координаты исходного чертежа)
-const MARKS = [
-  { n: 3, x: 628, y: 313 },
-  { n: 2, x: 647, y: 357 },
-  { n: 4, x: 633, y: 408 },
-  { n: 5, x: 727, y: 354 },
-];
-
 export default function ToledovaPlan({ label }) {
   return (
     <svg viewBox="30 30 940 470" className="w-full h-auto font-mono" role="img" aria-label={label}>
@@ -20,7 +13,7 @@ export default function ToledovaPlan({ label }) {
 
       {/* улица */}
       <path d="M 30 182 L 840 36" className="stroke-white/40" strokeWidth="1.5" fill="none" />
-      <text x="300" y="118" fontSize="15" className="fill-white/60" transform="rotate(-10.2 300 118)">ул. Кушвинская</text>
+      <text x="260" y="122" fontSize="24" className="fill-white/60" transform="rotate(-10.2 260 122)">ул. Кушвинская</text>
 
       {/* граница участка */}
       <path d="M 50 200 L 830 58 L 948 468 L 85 488 L 65 300 Z" fill="none" className="stroke-white/70" strokeWidth="2" strokeDasharray="10 6" />
@@ -32,33 +25,25 @@ export default function ToledovaPlan({ label }) {
       <circle cx="423" cy="235" r="40" fill="none" className="stroke-white/30" strokeWidth="1.5" />
       <circle cx="785" cy="216" r="40" fill="none" className="stroke-white/30" strokeWidth="1.5" />
 
-      {/* здание 1 */}
-      <path d="M 88 368 L 500 338 L 500 460 L 90 485 Z" fill="url(#tol-bld)" className="stroke-highlight" strokeWidth="2.5" />
-      <text x="295" y="410" textAnchor="middle" fontSize="20" fontWeight="700" className="fill-white">Здание 509 м²</text>
-      <text x="295" y="436" textAnchor="middle" fontSize="13" className="fill-white/60">1</text>
-      <rect x="466" y="408" width="30" height="30" fill="none" className="stroke-highlight" strokeWidth="2" />
-      <path d="M 466 408 L 496 438 M 496 408 L 466 438" className="stroke-highlight" strokeWidth="1.5" />
+      {/* здание */}
+      <rect x="88" y="345" width="412" height="125" fill="url(#tol-bld)" className="stroke-highlight" strokeWidth="2.5" />
+      <text x="290" y="418" textAnchor="middle" fontSize="30" fontWeight="700" className="fill-white">Здание 509 м²</text>
+      <rect x="464" y="392" width="30" height="30" fill="none" className="stroke-highlight" strokeWidth="2" />
+      <path d="M 464 392 L 494 422 M 494 392 L 464 422" className="stroke-highlight" strokeWidth="1.5" />
 
-      {/* погрузка и проезд */}
-      <text x="545" y="280" textAnchor="middle" fontSize="14" fontWeight="700" className="fill-highlight">Погрузка</text>
+      {/* погрузка */}
+      <text x="600" y="372" textAnchor="middle" fontSize="24" fontWeight="700" className="fill-highlight">Погрузка</text>
 
       {/* парковка */}
       {[572, 604, 636].map((x) => (
         <rect key={x} x={x} y="400" width="32" height="50" fill="none" className="stroke-highlight" strokeWidth="2" />
       ))}
-      <text x="620" y="472" textAnchor="middle" fontSize="13" fontWeight="700" className="fill-highlight">Парковка</text>
+      <text x="620" y="482" textAnchor="middle" fontSize="24" fontWeight="700" className="fill-highlight">Парковка</text>
       <rect x="680" y="318" width="28" height="14" fill="none" className="stroke-white/60" strokeWidth="1.5" />
 
-      {MARKS.map((m) => (
-        <g key={m.n}>
-          <circle cx={m.x} cy={m.y} r="17" className="fill-ink stroke-white/80" strokeWidth="1.5" />
-          <text x={m.x} y={m.y + 5} textAnchor="middle" fontSize="15" className="fill-white">{m.n}</text>
-        </g>
-      ))}
-
       {/* въезд с улицы */}
-      <path d="M 640 52 V 130 M 630 118 L 640 130 L 650 118" fill="none" className="stroke-highlight" strokeWidth="3" />
-      <text x="662" y="128" fontSize="14" fontWeight="700" className="fill-highlight">Въезд</text>
+      <path d="M 625 56 V 140 M 613 126 L 625 140 L 637 126" fill="none" className="stroke-highlight" strokeWidth="3.5" />
+      <text x="622" y="230" textAnchor="middle" fontSize="22" fontWeight="700" className="fill-highlight">Въезд</text>
     </svg>
   );
 }
