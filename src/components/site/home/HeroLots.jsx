@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { OBJECTS } from "@/lib/objects";
 import SitePlan from "@/components/site/home/SitePlan";
-import PilotnayaPlan from "@/components/site/home/PilotnayaPlan";
 import StatusBadge from "@/components/site/StatusBadge";
 
 export default function HeroLots() {
@@ -28,7 +27,7 @@ export default function HeroLots() {
           {o.slug === "toledova"
             ? <img src="https://base44.app/api/apps/6b1a4275cbd56834f5490eb8/files/mp/public/6b1a4275cbd56834f5490eb8/f8e18cc6e6e0fa575d4c2e1796de4154_toledova-plan-v2.svg" alt={o.planCaption} className="w-full h-auto rounded-lg" />
             : o.slug === "pilotnaya-11"
-            ? <PilotnayaPlan label={o.planCaption} area={o.area} />
+            ? <img src="https://base44.app/api/apps/6b1a4275cbd56834f5490eb8/files/mp/public/6b1a4275cbd56834f5490eb8/0c873de72c829a64f32147000a0490cc_pilotnaya-plan.svg" alt={o.planCaption} className="w-full h-auto rounded-lg" />
             : <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-white/50">{o.planCaption}. Схема условная.</p>
