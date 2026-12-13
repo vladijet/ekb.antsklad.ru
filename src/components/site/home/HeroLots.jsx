@@ -14,14 +14,14 @@ export default function HeroLots() {
         {OBJECTS.map((x, i) => (
           <button key={x.slug} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
             className={`num text-xs md:text-sm py-3.5 px-3 text-left transition-colors border-b-2 -mb-px ${i === active ? "border-primary text-white" : "border-transparent text-white/50 hover:text-white/80"}`}>
-            {x.street}
+            ул. {x.street}
           </button>
         ))}
       </div>
       <div className="p-5 md:p-6">
-        <div className="flex items-center justify-between gap-3">
+        <div>
           <StatusBadge o={o} />
-          <span className="num shrink-0 whitespace-nowrap text-xs md:text-sm text-white/70">{o.area} · {o.land}</span>
+          <div className="num mt-3 text-xs md:text-sm text-white/70">{o.area} · {o.land}</div>
         </div>
         <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
           {o.slug === "toledova"
