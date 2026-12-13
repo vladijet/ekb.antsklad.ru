@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { OBJECTS } from "@/lib/objects";
 import SitePlan from "@/components/site/home/SitePlan";
+import ToledovaPlan from "@/components/site/home/ToledovaPlan";
 import StatusBadge from "@/components/site/StatusBadge";
 
 export default function HeroLots() {
@@ -24,7 +25,9 @@ export default function HeroLots() {
           <span className="num text-sm text-white/70">{o.area} · {o.land}</span>
         </div>
         <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
-          <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />
+          {o.slug === "toledova"
+            ? <ToledovaPlan label={o.planCaption} />
+            : <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-white/50">{o.planCaption}. Схема условная.</p>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
