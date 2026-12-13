@@ -19,9 +19,9 @@ export default function HeroLots() {
         ))}
       </div>
       <div className="p-5 md:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           <StatusBadge o={o} />
-          <span className="num text-sm text-white/70">{o.area} · {o.land}</span>
+          <span className="num shrink-0 whitespace-nowrap text-xs md:text-sm text-white/70">{o.area} · {o.land}</span>
         </div>
         <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
           {o.slug === "toledova"
