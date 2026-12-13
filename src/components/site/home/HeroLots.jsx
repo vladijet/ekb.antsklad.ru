@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { OBJECTS } from "@/lib/objects";
 import SitePlan from "@/components/site/home/SitePlan";
-import ToledovaPlan from "@/components/site/home/ToledovaPlan";
 import PilotnayaPlan from "@/components/site/home/PilotnayaPlan";
 import StatusBadge from "@/components/site/StatusBadge";
 
@@ -27,7 +26,7 @@ export default function HeroLots() {
         </div>
         <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
           {o.slug === "toledova"
-            ? <ToledovaPlan label={o.planCaption} />
+            ? <img src="https://base44.app/api/apps/6b1a4275cbd56834f5490eb8/files/mp/public/6b1a4275cbd56834f5490eb8/e14671c1faa8e995ba4f10a89c155d51_toledova-plan.svg" alt={o.planCaption} className="w-full h-auto rounded-lg" />
             : o.slug === "pilotnaya-11"
             ? <PilotnayaPlan label={o.planCaption} area={o.area} />
             : <SitePlan key={o.slug} plan={o.plan} label={o.planCaption} />}
