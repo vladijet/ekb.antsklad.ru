@@ -7,7 +7,7 @@ export default function ObjectSummary({ o }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="w-4 h-4" /> Назад к двум объектам</Link>
+        <Link to="/#catalog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="w-4 h-4" /> Назад к двум объектам</Link>
         <span className="num text-xs text-muted-foreground">|</span>
         <span className="num text-xs font-medium">{o.lot}</span>
         <StatusBadge o={o} />
