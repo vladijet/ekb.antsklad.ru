@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import CallButton from "@/components/site/CallButton";
 import { PHONE, PHONE_HREF } from "@/lib/objects";
@@ -20,7 +21,15 @@ function trackPhoneHover() {
   }
 }
 
+let isRevealed = false;
+
 export default function Header() {
+  const [revealed, setRevealed] = useState(isRevealed);
+  const onPhoneHover = () => {
+    trackPhoneHover();
+    isRevealed = true;
+    setRevealed(true);
+  };
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-card/95 backdrop-blur border-b border-border">
       <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-6">
@@ -32,10 +41,14 @@ export default function Header() {
           {NAV.map(([label, id]) => <a key={id} href={`/#${id}`} className="hover:text-foreground transition-colors">{label}</a>)}
         </nav>
         <div className="flex items-center gap-5">
-          <a href={PHONE_HREF} onMouseEnter={trackPhoneHover} className="group hidden md:block text-right leading-tight">
+          <a href={PHONE_HREF} onMouseEnter={onPhoneHover} className="hidden md:block text-right leading-tight">
             <span className="num block text-sm font-bold">
-              <span className="group-hover:hidden">{PHONE.slice(0, -5)}••-••</span>
-              <span className="hidden group-hover:inline">{PHONE}</span>
+              {revealed ? PHONE : (
+                <>
+                  {PHONE.slice(0, 9)}
+                  <span className="bg-gradient-to-r from-foreground/60 to-foreground/0 bg-clip-text text-transparent">{PHONE.slice(9, -1)}</span>
+                </>
+              )}
             </span>
             <span className="block text-[11px] text-muted-foreground">Прямой номер собственника</span>
           </a>
