@@ -9,7 +9,7 @@ const NAV = [
   ["Вопросы", "faq"],
 ];
 
-const COUNTER_IDS = [114650100, 115070595];
+const COUNTER_IDS = [115070595];
 let isTracked = false;
 
 function trackPhoneHover() {
