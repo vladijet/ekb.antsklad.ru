@@ -25,8 +25,7 @@ export default function Header() {
             <span className="num block text-sm font-bold">{PHONE}</span>
             <span className="block text-[11px] text-muted-foreground">Прямой номер собственника</span>
           </a>
-          <CallButton label="Связаться с собственником" className="hidden sm:inline-flex h-10 px-4 text-sm" />
-          <CallButton label="Позвонить" className="sm:hidden h-9 px-3 text-xs" iconClass="w-3.5 h-3.5" />
+          <CallButton label="Позвонить" className="md:hidden h-9 px-3 text-xs" iconClass="w-3.5 h-3.5" />
         </div>
       </div>
     </header>
