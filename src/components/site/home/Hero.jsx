@@ -1,6 +1,5 @@
 import CallButton from "@/components/site/CallButton";
 import HeroLots from "@/components/site/home/HeroLots";
-import { PHONE, PHONE_HREF } from "@/lib/objects";
 
 const STATS = [
   ["Стоимость", "от 105 млн ₽", "без НДС · здание + земля"],
@@ -35,9 +34,6 @@ export default function Hero() {
             <CallButton label="Обсудить объект с собственником" className="h-12 px-6" icon={false} />
             <CallButton label="Записаться на просмотр" variant="outlineDark" className="h-12 px-6" icon={false} />
           </div>
-          <p className="mt-6 text-sm text-white/50">
-            Прямая связь: <a href={PHONE_HREF} className="num text-white hover:text-highlight">{PHONE}</a>
-          </p>
         </div>
         <div className="lg:col-span-5"><HeroLots /></div>
       </div>

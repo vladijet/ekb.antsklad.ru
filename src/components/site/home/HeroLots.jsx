@@ -23,7 +23,7 @@ export default function HeroLots() {
           <StatusBadge o={o} />
           <div className="num mt-3 text-xs md:text-sm text-white/70">{o.area} · {o.land}</div>
         </div>
-        <div className="mt-5 rounded-xl border border-white/10 bg-ink/60 p-3">
+        <div className="mt-5">
           {o.slug === "toledova"
             ? <img src="https://base44.app/api/apps/6b1a4275cbd56834f5490eb8/files/mp/public/6b1a4275cbd56834f5490eb8/f8e18cc6e6e0fa575d4c2e1796de4154_toledova-plan-v2.svg" alt={o.planCaption} className="w-full h-auto rounded-lg" />
             : o.slug === "pilotnaya-11"
