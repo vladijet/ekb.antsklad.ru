@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
         <div className="lg:col-span-7">
           <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-white/[0.06] px-3 py-1.5 text-xs text-white/70">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Екатеринбург · Верх-Исетский район (ВИЗ) · Без комиссии брокеров
+            Без комиссии брокеров
           </div>
           <h1 className="mt-6 text-[34px] leading-[1.08] md:text-[56px] md:leading-[1.04] font-extrabold">
             Отдельно стоящие здания с землёй в собственности для склада и производства
