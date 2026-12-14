@@ -9,6 +9,17 @@ const NAV = [
   ["Вопросы", "faq"],
 ];
 
+const COUNTER_IDS = [114650100, 115070595];
+let isTracked = false;
+
+function trackPhoneHover() {
+  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isDesktop && !isTracked && typeof window.ym === 'function') {
+    COUNTER_IDS.forEach((id) => window.ym(id, 'reachGoal', 'hover_tel_number_header_desktop'));
+    isTracked = true;
+  }
+}
+
 export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-card/95 backdrop-blur border-b border-border">
@@ -21,7 +32,7 @@ export default function Header() {
           {NAV.map(([label, id]) => <a key={id} href={`/#${id}`} className="hover:text-foreground transition-colors">{label}</a>)}
         </nav>
         <div className="flex items-center gap-5">
-          <a href={PHONE_HREF} className="hidden md:block text-right leading-tight">
+          <a href={PHONE_HREF} onMouseEnter={trackPhoneHover} className="hidden md:block text-right leading-tight">
             <span className="num block text-sm font-bold">{PHONE}</span>
             <span className="block text-[11px] text-muted-foreground">Прямой номер собственника</span>
           </a>
