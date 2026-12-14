@@ -32,8 +32,11 @@ export default function Header() {
           {NAV.map(([label, id]) => <a key={id} href={`/#${id}`} className="hover:text-foreground transition-colors">{label}</a>)}
         </nav>
         <div className="flex items-center gap-5">
-          <a href={PHONE_HREF} onMouseEnter={trackPhoneHover} className="hidden md:block text-right leading-tight">
-            <span className="num block text-sm font-bold">{PHONE}</span>
+          <a href={PHONE_HREF} onMouseEnter={trackPhoneHover} className="group hidden md:block text-right leading-tight">
+            <span className="num block text-sm font-bold">
+              <span className="group-hover:hidden">{PHONE.slice(0, -5)}••-••</span>
+              <span className="hidden group-hover:inline">{PHONE}</span>
+            </span>
             <span className="block text-[11px] text-muted-foreground">Прямой номер собственника</span>
           </a>
           <CallButton label="Позвонить" className="md:hidden h-9 px-3 text-xs" iconClass="w-3.5 h-3.5" />
