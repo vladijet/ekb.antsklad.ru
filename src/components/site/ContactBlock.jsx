@@ -1,5 +1,5 @@
 import CallButton from "@/components/site/CallButton";
-import { PHONE, PHONE_HREF } from "@/lib/objects";
+import MaskedPhone from "@/components/site/MaskedPhone";
 
 export default function ContactBlock() {
   return (
@@ -14,7 +14,7 @@ export default function ContactBlock() {
         </div>
         <div className="lg:col-span-5 rounded-lg bg-white/[0.05] p-7">
           <div className="text-xs text-white/50">Прямой номер собственника</div>
-          <a href={PHONE_HREF} className="num mt-2 block text-2xl md:text-3xl font-bold hover:text-highlight">{PHONE}</a>
+          <MaskedPhone className="num mt-2 block text-2xl md:text-3xl font-bold" fadeClass="from-white/60 to-white/0" />
           <CallButton label="Позвонить собственнику" className="mt-6 w-full h-12 px-5" />
         </div>
       </div>

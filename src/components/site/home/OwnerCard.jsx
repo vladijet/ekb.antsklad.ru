@@ -1,6 +1,6 @@
 import { UserRound } from "lucide-react";
 import CallButton from "@/components/site/CallButton";
-import { PHONE, PHONE_HREF } from "@/lib/objects";
+import MaskedPhone from "@/components/site/MaskedPhone";
 
 export default function OwnerCard() {
   return (
@@ -16,7 +16,7 @@ export default function OwnerCard() {
           </div>
         </div>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">Вы можете напрямую обсудить характеристики здания, документы и условия приобретения.</p>
-        <a href={PHONE_HREF} className="num mt-6 block text-xl font-bold hover:text-primary">{PHONE}</a>
+        <MaskedPhone className="num mt-6 block text-xl font-bold" />
         <CallButton label="Написать собственнику" className="mt-6 w-full h-12 px-5" />
       </div>
     </div>
